@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bb70v56xc2scn"]
+
+[ext_resource type="Script" uid="uid://baxh7odehu0u2" path="res://scenes/inventory_slot.gd" id="1_dxvxp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dxvxp"]
+
+[node name="InventorySlot" type="PanelContainer" unique_id=1829295555]
+custom_minimum_size = Vector2(64, 64)
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_dxvxp")
+script = ExtResource("1_dxvxp")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2058908222]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Root" type="Control" parent="MarginContainer" unique_id=1887654795]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ItemIcon" type="TextureRect" parent="MarginContainer/Root" unique_id=953012325]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="AmountLabel" type="Label" parent="MarginContainer/Root" unique_id=373146684]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="SlotNumber" type="Label" parent="MarginContainer/Root" unique_id=1003636738]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Highlight" type="ColorRect" parent="MarginContainer/Root" unique_id=300913873]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0

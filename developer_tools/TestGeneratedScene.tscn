@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://siju0bbynu5"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_5jnkh"]
+size = Vector3(2, 2, 2)
+
+[node name="TestGeneratedScene" type="Node3D" unique_id=1975273669]
+
+[node name="GeneratedCube" type="MeshInstance3D" parent="." unique_id=2127878799]
+mesh = SubResource("BoxMesh_5jnkh")

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bsgpkqgw17uo2"]
+
+[node name="TestInspectorScene" type="Node3D" unique_id=550346518]
+
+[node name="MainLight" type="DirectionalLight3D" parent="." unique_id=289252006]
+transform = Transform3D(0.8660254, -0.35355338, 0.35355338, 0, 0.70710677, 0.70710677, -0.5, -0.6123724, 0.6123724, 0, 0, 0)
+light_energy = 1.5
+shadow_enabled = true
+
+[node name="MainCamera" type="Camera3D" parent="." unique_id=794308375]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 3, 8)
+current = true

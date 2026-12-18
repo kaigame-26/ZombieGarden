@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://8pn2eeeabevy"]
+
+[ext_resource type="PackedScene" uid="uid://4uvs3coswuum" path="res://scenes/player.tscn" id="1_nnsk1"]
+[ext_resource type="Script" uid="uid://bykuv00glkat0" path="res://scenes/island_generator.gd" id="2_rwgxs"]
+[ext_resource type="Script" uid="uid://6ivclyqpxrs2" path="res://scenes/building_system.gd" id="3_4wyf3"]
+[ext_resource type="Script" uid="uid://785cdpppsfvi" path="res://world_obstacle_registry.gd" id="4_k0juu"]
+[ext_resource type="PackedScene" uid="uid://b02fe34rn77gb" path="res://scenes/hotbar_ui.tscn" id="5_71j4m"]
+[ext_resource type="PackedScene" uid="uid://gygr77vdoe2n" path="res://scenes/inventory_ui.tscn" id="6_qfnet"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_e5uuo"]
+size = Vector2(40, 40)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e5uuo"]
+size = Vector3(40, 1, 40)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_nnsk1"]
+
+[sub_resource type="Sky" id="Sky_nnsk1"]
+sky_material = SubResource("ProceduralSkyMaterial_nnsk1")
+
+[sub_resource type="Environment" id="Environment_e5uuo"]
+background_mode = 2
+sky = SubResource("Sky_nnsk1")
+
+[node name="World" type="Node3D" unique_id=1120592222]
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=761868485]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=575675063]
+mesh = SubResource("PlaneMesh_e5uuo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1082716223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_e5uuo")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=96041803]
+transform = Transform3D(0.8660254, 0.35355338, -0.35355338, 0, 0.70710677, 0.70710677, 0.5, -0.6123724, 0.6123724, 0, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=390662142]
+environment = SubResource("Environment_e5uuo")
+
+[node name="Player" parent="." unique_id=1078232463 instance=ExtResource("1_nnsk1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 45, 0)
+
+[node name="IslandGenerator" type="Node3D" parent="." unique_id=2141982728]
+script = ExtResource("2_rwgxs")
+
+[node name="BuildingSystem" type="Node3D" parent="." unique_id=789543768 node_paths=PackedStringArray("player_body")]
+script = ExtResource("3_4wyf3")
+player_body = NodePath("../Player")
+
+[node name="WorldObstacleRegistry" type="Node3D" parent="." unique_id=847833353]
+script = ExtResource("4_k0juu")
+
+[node name="HotbarUI" parent="." unique_id=774887553 instance=ExtResource("5_71j4m")]
+
+[node name="InventoryUI" parent="." unique_id=404715984 instance=ExtResource("6_qfnet")]
